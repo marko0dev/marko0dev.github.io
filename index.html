@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marco Rossi | Operator, Product &amp; AI Systems Builder</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12151b;
+      --surface-hover: #181c24;
+      --border: #232834;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --accent: #6ea8fe;
+      --accent-soft: rgba(110, 168, 254, 0.12);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 36px;
+      margin-bottom: 44px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .subtitle strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #363e50;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: #363e50;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-period {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .bullets {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14.5px;
+      color: #c8d0dc;
+    }
+
+    .bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .arch-box {
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #b7c2d6;
+      overflow-x: auto;
+      margin: 14px 0;
+      line-height: 1.7;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .edu-item {
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .edu-school {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .edu-degree {
+      font-size: 14px;
+      color: #c8d0dc;
+      margin-bottom: 6px;
+    }
+
+    .edu-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Available Jan–Mar 2027 (Full-Time, Europe &amp; Italy) · All MSc Coursework Completed
+      </div>
+      <h1>Marco Rossi</h1>
+      <p class="subtitle">
+        <strong>Operator turned MSc top-of-class &amp; practical AI systems builder.</strong>
+        Ran a 200+ client service business in Milan for four years before completing all MSc coursework at LIUC (4.0/4.0) and an exchange semester in Digital Business &amp; Data Management at Audencia (Dec 2026). Focused on Founder's Associate, BizOps, AI Ops, Product, Growth, and Strategy/VC roles across Europe and Italy.
+      </p>
+      <div class="meta-row">
+        <a class="btn btn-primary" href="mailto:marco.rossi.mr.00@gmail.com">marco.rossi.mr.00@gmail.com</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/rossi-marco" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="tel:+393478080468">+39 347 808 0468</a>
+      </div>
+    </header>
+
+    <div class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-val">4.0 / 4.0</div>
+        <div class="metric-label">LIUC MSc GPA (29.7/30, exams done)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">200+ Clients</div>
+        <div class="metric-label">4.9/5 rating across 100+ verified reviews</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">&gt;€2,000/wk</div>
+        <div class="metric-label">Peak revenue, teams up to 3 technicians</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">IELTS 8.0</div>
+        <div class="metric-label">English C1 · Italian Native · EU Citizen</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-tag">01 / Proof of Work</div>
+      <h2>Systems Built &amp; Operations Run</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Structured European Internship Pipeline (Personal AI &amp; Data System)</div>
+            <div class="card-period">2026</div>
+          </div>
+          <p>
+            Instead of manually refreshing job boards and tracking spreadsheets, I designed and built a local-database search and application pipeline to monitor European tech, product, and VC opportunities systematically.
+          </p>
+          <div class="arch-box">
+            [280+ Live ATS Feeds] → [SQLite Dedup &amp; Filtering] → [Fit Scoring] → [Automated Fact-Checker] → [HTML Review Dashboard]
+          </div>
+          <ul class="bullets">
+            <li>Aggregates live openings across Ashby, Greenhouse, Lever, Recruitee, Personio, Teamtailor, and Workable in under 30 seconds.</li>
+            <li>Enforces strict deduplication against 200+ historical processes, language filters, and factual guardrails before any draft is approved.</li>
+            <li>Eliminates repetitive admin while keeping final human review and quality control on every output.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">SQLite</span>
+            <span class="tag">Python (Basic)</span>
+            <span class="tag">Claude Code / Codex</span>
+            <span class="tag">Workflow Automation</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Personal LLM Wiki &amp; Exam Study System</div>
+            <div class="card-period">2025 – 2026</div>
+          </div>
+          <p>
+            Built a structured study workflow connecting university lectures, readings, and case studies to a personal LLM-assisted knowledge base to compress synthesis time and test conceptual mastery.
+          </p>
+          <ul class="bullets">
+            <li>Used across MSc coursework at LIUC and Audencia, supporting top marks including Business Analytics (30L), Regional Competitiveness (HBS MoC, 30L), Venture Capital (30), and Innovation Management (30).</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">LLM Knowledge Base</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">Structured Synthesis</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Furniture Assembly Service Business (Owner &amp; Operator)</div>
+            <div class="card-period">Jun 2021 – Jun 2025 · Milan</div>
+          </div>
+          <p>
+            Started solo after high school while completing my BSc full-time, turning initial marketplace demand into a repeatable local service operation before deliberately closing it to focus on my MSc.
+          </p>
+          <ul class="bullets">
+            <li>Served 200+ clients with a 4.9/5 average across 100+ verified reviews; launched via TaskRabbit and transitioned ~90% of acquisition to word-of-mouth.</li>
+            <li>Owned pricing, customer acquisition, scheduling, service delivery, and quality control end to end.</li>
+            <li>Coordinated teams of up to 3 technicians and crossed €2,000 in weekly revenue during peak periods.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">End-to-End Operations</span>
+            <span class="tag">Pricing &amp; Unit Economics</span>
+            <span class="tag">Team Coordination</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-tag">02 / Commercial, Venture &amp; Student Leadership</div>
+      <h2>Additional Experience</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Encelado Marketing SRL</div>
+            <div class="card-period">Jan 2021 – Jun 2021</div>
+          </div>
+          <p><strong>Sales &amp; Digital Marketing Consultant</strong></p>
+          <p>Built landing pages and managed Meta advertising campaigns for SMEs (up to €10M revenue), alongside market analysis, cold outreach, and sales support.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Business Angel Hub (LIUC Incubator)</div>
+            <div class="card-period">Sep 2025 – Present</div>
+          </div>
+          <p><strong>Co-Head &amp; PM</strong> (Student Activity · prev. Head of Tech &amp; Dev)</p>
+          <p>Co-led a student team of ~10 collaborating with founders, professors, and the club board; supported business plan development for a smart grocery startup.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">JELIUC Consulting</div>
+            <div class="card-period">Oct 2025 – Present</div>
+          </div>
+          <p><strong>Business Analytics Associate</strong> (Junior Enterprise)</p>
+          <p>Analyzed internal operational data (Excel and Notion), produced management reports, and advised local SMEs on structured business decisions.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Salice NFT (Early-Stage Venture)</div>
+            <div class="card-period">Nov 2021 – May 2022</div>
+          </div>
+          <p><strong>Co-Founder</strong> (Stopped prior to commercial launch)</p>
+          <p>Coordinated a team of 5 with 3 advisors; built business model, roadmap, and prototype, securing pilot participation from 3 artists (300K–1M followers) and a partnership with a major theatre in Rome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-tag">03 / Education &amp; Skills</div>
+      <h2>Academic Background</h2>
+      <div class="two-col">
+        <div class="edu-item">
+          <div class="edu-school">LIUC – Università Cattaneo</div>
+          <div class="edu-degree">MSc in Management &amp; Economics (Entrepreneurship &amp; Innovation)</div>
+          <div class="edu-meta">GPA 4.0/4.0 (29.7/30) · All coursework completed · Graduation Jul 2027 · Internship agreement available</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-school">Audencia Business School (Nantes)</div>
+          <div class="edu-degree">Exchange Semester, Grande École (Digital Business &amp; Data Management)</div>
+          <div class="edu-meta">Sep 2026 – Dec 2026 (Completed)</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-school">Aarhus University Summer School</div>
+          <div class="edu-degree">Data-Driven Management with Python</div>
+          <div class="edu-meta">Jul 2026 · Grade: 12/12</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-school">Mercatorum University</div>
+          <div class="edu-degree">BSc in Economics &amp; Business Administration</div>
+          <div class="edu-meta">Nov 2022 – Jul 2025 · Completed while working full-time</div>
+        </div>
+      </div>
+      <div class="tags" style="margin-top: 20px;">
+        <span class="tag">Excel (Intermediate)</span>
+        <span class="tag">Python &amp; SQL (Basic)</span>
+        <span class="tag">Power BI (Basic)</span>
+        <span class="tag">Codex &amp; Claude Code</span>
+        <span class="tag">Zapier / n8n</span>
+        <span class="tag">YC Startup School</span>
+        <span class="tag">McKinsey Forward</span>
+        <span class="tag">Harvard CS50B</span>
+      </div>
+    </section>
+
+    <footer>
+      <div>Marco Rossi · Milan / Europe · Italian Citizen (EU Work Authorized)</div>
+      <div>
+        <a href="mailto:marco.rossi.mr.00@gmail.com">Email</a> ·
+        <a href="https://www.linkedin.com/in/rossi-marco" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
